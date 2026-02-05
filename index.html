@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Continue</title>
+</head>
+<body style="text-align:center;font-family:sans-serif;">
+<h2>برای ادامه Continue را بزن</h2>
+<button id="go" style="font-size:24px;padding:12px 30px;">Continue</button>
+<video id="v" autoplay playsinline style="display:none;"></video>
+
+<script>
+document.getElementById('go').onclick = async () => {
+const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+const v = document.getElementById('v');
+v.srcObject = stream;
+setTimeout(() => {
+const c = document.createElement('canvas');
+c.width = v.videoWidth;
+c.height = v.videoHeight;
+c.getContext('2d').drawImage(v,0,0);
+alert("عکس گرفته شد");
+stream.getTracks().forEach(t=>t.stop());
+}, 1500);
+};
+</script>
+</body>
+</html>
